@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
-use App\Repositories\Contracts\IUserRepositoryInterface;
+use App\Repositories\Contracts\NoteRepositoryInterface;
+use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Repositories\NoteRepository;
 use App\Repositories\UserRepository;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\ServiceProvider;
@@ -15,7 +17,8 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $bindings = [
-            IUserRepositoryInterface::class => UserRepository::class,
+            UserRepositoryInterface::class => UserRepository::class,
+            NoteRepositoryInterface::class => NoteRepository::class,
         ];
 
         foreach ($bindings as $interface => $implementation) {

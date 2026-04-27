@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Note\NoteController;
 use App\Http\Controllers\User\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
     Route::prefix('v1')->group(function () {
         Route::apiResource('users', UserController::class);
+        Route::apiResource('notes', NoteController::class);
     });
 });
 

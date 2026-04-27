@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Http\Controllers\Note;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Note\StoreNoteRequest;
+use App\Http\Requests\Note\UpdateNoteRequest;
+use App\Http\Resources\NoteResource;
+use App\Models\Note;
+use App\Services\NoteService;
+use Illuminate\Http\Request;
+
+class NoteController extends Controller
+{
+    public function __construct(private NoteService $noteService) {}
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
+        $notes = $this->noteService->getAllNotes($request);
+
+        return NoteResource::collection($notes);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(StoreNoteRequest $request)
+    {
+        $data = $request->validated();
+
+        $note = $this->noteService->createNote($data);
+
+        return new NoteResource($note);
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Note $note)
+    {
+        $note = $this->noteService->getSingleNote($note);
+
+        return new NoteResource($note);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(UpdateNoteRequest $request, Note $note)
+    {
+        $data = $request->validated();
+
+        $updatedNote = $this->noteService->updateNote($data, $note);
+
+        return new NoteResource($updatedNote);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Note $note)
+    {
+        $this->noteService->deleteNote($note);
+
+        return response()->noContent();
+    }
+}

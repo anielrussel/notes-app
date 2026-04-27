@@ -29,7 +29,9 @@ class UserController extends Controller
 
     public function update(UpdateUserRequest $request, User $user)
     {
-        $user = $this->userService->updateUser($request, $user);
+        $data = $request->validated();
+
+        $user = $this->userService->updateUser($data, $user);
 
         return new UserResource($user);
     }
@@ -38,6 +40,6 @@ class UserController extends Controller
     {
         $userToBeDeleted = $this->userService->deleteUser($user);
 
-        return new UserResource($userToBeDeleted);
+        return response()->noContent();
     }
 }

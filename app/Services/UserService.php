@@ -2,42 +2,33 @@
 
 namespace App\Services;
 
-use App\Http\Requests\User\UpdateUserRequest;
 use App\Models\User;
-use App\Repositories\Contracts\IUserRepositoryInterface;
+use App\Repositories\Contracts\UserRepositoryInterface;
 use Illuminate\Http\Request;
 
 class UserService
 {
-    public function __construct(private IUserRepositoryInterface $userRepository) {}
+    public function __construct(private UserRepositoryInterface $userRepository) {}
 
     public function getAllUsers(Request $request)
     {
         $filters = $request->only(['name', 'email']);
 
-        $users = $this->userRepository->getAll($filters);
-
-        return $users;
+        return $this->userRepository->getAll($filters);
     }
 
     public function getSingleUser(User $user)
     {
-        $existingUser = $this->userRepository->getSingle($user);
-
-        return $existingUser;
+        return $this->userRepository->getSingle($user);
     }
 
-    public function updateUser(UpdateUserRequest $request, User $user)
+    public function updateUser(array $data, User $user)
     {
-        $updatedUser = $this->userRepository->update($request, $user);
-
-        return $updatedUser;
+        return $this->userRepository->update($data, $user);
     }
 
     public function deleteUser(User $user)
     {
-        $userToBeDeleted = $this->userRepository->delete($user);
-
-        return $userToBeDeleted;
+        return $this->userRepository->delete($user);
     }
 }

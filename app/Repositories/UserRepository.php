@@ -3,12 +3,10 @@
 namespace App\Repositories;
 
 use App\Filters\UserFilter;
-use App\Repositories\Contracts\IUserRepositoryInterface;
-use App\Http\Requests\Auth\RegisterRequest;
-use App\Http\Requests\User\UpdateUserRequest;
+use App\Repositories\Contracts\UserRepositoryInterface;
 use App\Models\User;
 
-class UserRepository implements IUserRepositoryInterface
+class UserRepository implements UserRepositoryInterface
 {
     public function getAll(array $filters = [])
     {
@@ -24,25 +22,22 @@ class UserRepository implements IUserRepositoryInterface
         return $user;
     }
 
-    public function create(RegisterRequest $request)
+    public function create(array $data)
     {
         throw new \Exception('Not implemented');
     }
 
-    public function update(UpdateUserRequest $request, User $user)
+    public function update(array $data, User $user)
     {
-        $user->update([
-            'name' => $request->name,
-            'email' => $request->email
-        ]);
+        $user->update($data);
 
-        return $user;
+        return $user->refresh();
     }
 
     public function delete(User $user)
     {
         $user->delete();
 
-        return $user;
+        return true;
     }
 }
