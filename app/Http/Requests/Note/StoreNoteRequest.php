@@ -24,8 +24,13 @@ class StoreNoteRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'content' => ['string', 'max:500'],
-            'user_id' => ['integer']
+            'content' => ['nullable', 'string', 'max:500'],
+            'user_id' => ['integer'],
+            'tags' => ['array'],
+            'category' => ['nullable', 'string'],
+            'is_pinned' => ['boolean'],
+            'is_favorite' => ['boolean'],
+            'is_archived' => ['boolean'],
         ];
     }
 }

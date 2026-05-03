@@ -2,38 +2,39 @@
 
 namespace App\Services;
 
-use App\Models\Note;
 use App\Repositories\Contracts\NoteRepositoryInterface;
-use Illuminate\Http\Request;
 
 class NoteService
 {
     public function __construct(private NoteRepositoryInterface $noteRepository) {}
 
-    public function getAllNotes(Request $request)
+    public function getAllNotes(int $userId, array $filters)
     {
-        $filters = $request->only(['title']);
-
-        return $this->noteRepository->getAll($filters);
+        return $this->noteRepository->getAll($userId, $filters);
     }
 
-    public function getSingleNote(Note $note)
+    public function getSingleNote(int $userId, int $id)
     {
-        return $this->noteRepository->getSingle($note);
+        return $this->noteRepository->getSingle($userId, $id);
     }
 
-    public function createNote(array $data)
+    public function createNote(int $userId, array $data)
     {
+        $data['user_id'] = $userId;
+        $data['content'] = $data['content'] ?? '';
+        $data['category'] = $data['category'] ?? '';
         return $this->noteRepository->create($data);
     }
 
-    public function updateNote(array $data, Note $note)
+    public function updateNote(int $userId, int $id, array $data)
     {
-        return $this->noteRepository->update($data, $note);
+        $data['content'] = $data['content'] ?? '';
+        $data['category'] = $data['category'] ?? '';
+        return $this->noteRepository->update($userId, $id, $data);
     }
 
-    public function deleteNote(Note $note)
+    public function deleteNote(int $userId, int $id)
     {
-        return $this->noteRepository->delete($note);
+        return $this->noteRepository->delete($userId, $id);
     }
 }

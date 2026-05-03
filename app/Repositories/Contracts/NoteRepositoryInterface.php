@@ -6,13 +6,13 @@ use App\Models\Note;
 
 interface NoteRepositoryInterface
 {
-    public function getAll(array $filters = []);
+    public function getAll(int $userId, array $filters = []);
 
-    public function getSingle(Note $note);
+    public function getSingle(int $userId, int $noteId);
 
     public function create(array $data);
 
-    public function update(array $data, Note $note);
+    public function update(int $userId, int $noteId, array $data);
 
-    public function delete(Note $note);
+    public function delete(int $userId, int $noteId);
 }

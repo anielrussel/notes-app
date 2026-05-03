@@ -18,7 +18,9 @@ class NoteController extends Controller
      */
     public function index(Request $request)
     {
-        $notes = $this->noteService->getAllNotes($request);
+        $userId = $request->user()->id;
+        $filters = $request->only(['title', 'tags', 'category']);
+        $notes = $this->noteService->getAllNotes($userId, $filters);
 
         return NoteResource::collection($notes);
     }
@@ -29,8 +31,8 @@ class NoteController extends Controller
     public function store(StoreNoteRequest $request)
     {
         $data = $request->validated();
-
-        $note = $this->noteService->createNote($data);
+        $userId = $request->user()->id;
+        $note = $this->noteService->createNote($userId, $data);
 
         return new NoteResource($note);
     }
@@ -38,9 +40,10 @@ class NoteController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Note $note)
+    public function show(Request $request, int $id)
     {
-        $note = $this->noteService->getSingleNote($note);
+        $userId = $request->user()->id;
+        $note = $this->noteService->getSingleNote($userId, $id);
 
         return new NoteResource($note);
     }
@@ -48,11 +51,12 @@ class NoteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateNoteRequest $request, Note $note)
+    public function update(UpdateNoteRequest $request, int $id)
     {
+        $userId = $request->user()->id;
         $data = $request->validated();
 
-        $updatedNote = $this->noteService->updateNote($data, $note);
+        $updatedNote = $this->noteService->updateNote($userId, $id, $data);
 
         return new NoteResource($updatedNote);
     }
@@ -60,9 +64,10 @@ class NoteController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Note $note)
+    public function destroy(Request $request, int $id)
     {
-        $this->noteService->deleteNote($note);
+        $userId = $request->user()->id;
+        $this->noteService->deleteNote($userId, $id);
 
         return response()->noContent();
     }

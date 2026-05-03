@@ -18,6 +18,11 @@ class NoteResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'content' => $this->content,
+            'tags' => $this->tags,
+            'category' => $this->category,
+            'is_pinned' => $this->is_pinned,
+            'is_favorite' => $this->is_favorite,
+            'is_archived' => $this->is_archived,
             'created_at' => $this->created_at->format('Y-m-d H:i:s'),
             'updated_at' => $this->updated_at->format('Y-m-d H:i:s')
         ];

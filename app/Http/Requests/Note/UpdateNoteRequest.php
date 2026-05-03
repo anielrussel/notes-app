@@ -24,7 +24,12 @@ class UpdateNoteRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'content' => ['string', 'max:500']
+            'content' => ['string', 'nullable', 'max:500'],
+            'tags' => ['array'],
+            'category' => ['string', 'nullable'],
+            'is_pinned' => ['boolean'],
+            'is_favorite' => ['boolean'],
+            'is_archived' => ['boolean'],
         ];
     }
 }

@@ -8,18 +8,20 @@ use App\Repositories\Contracts\NoteRepositoryInterface;
 
 class NoteRepository implements NoteRepositoryInterface
 {
-    public function getAll(array $filters = [])
+    public function getAll(int $userId, array $filters = [])
     {
-        $query = Note::query();
+        $query = Note::query()->where('user_id', $userId);
 
         $query = (new NoteFilter($filters)->apply($query));
 
         return $query->latest()->paginate()->withQueryString();
     }
 
-    public function getSingle(Note $note)
+    public function getSingle(int $userId, int $noteId)
     {
-        return $note;
+        return Note::where('id', $noteId)
+            ->where('user_id', $userId)
+            ->firstOrFail();
     }
 
     public function create(array $data)
@@ -27,15 +29,23 @@ class NoteRepository implements NoteRepositoryInterface
         return Note::create($data);
     }
 
-    public function update(array $data, Note $note)
+    public function update(int $userId, int $noteId, array $data)
     {
+        $note = Note::where('id', $noteId)
+            ->where('user_id', $userId)
+            ->firstOrFail();
+
         $note->update($data);
 
         return $note->refresh();
     }
 
-    public function delete(Note $note)
+    public function delete(int $userId, int $noteId)
     {
+        $note = Note::where('user_id', $userId)
+            ->where('id', $noteId)
+            ->firstOrFail();
+
         $note->delete();
 
         return true;
